@@ -1,6 +1,6 @@
-# GuicedEE MCP Server
+# Guiced MCP Server
 
-MCP server implementation for GuicedEE with Java 25 and Vert.x 5.
+MCP server implementation for Guiced with Java 25 and Vert.x 5.
 
 - Hosted target endpoint: `https://mcp.guicedee.com/mcp`
 - Protocol revision target: `2025-11-25`
@@ -37,7 +37,7 @@ git submodule update --init --recursive
 - Java 25 LTS
 - Maven
 - Vert.x 5
-- GuicedEE lifecycle mapping
+- Guiced lifecycle mapping
 - Fluent API strategy: CRTP
 - Logging: Log4j2
 - Nullness: JSpecify
@@ -56,7 +56,7 @@ Set runtime values via `.env.example`.
 A generic MCP config is provided at `.mcp.json` and includes:
 
 - Mermaid MCP server
-- Hosted GuicedEE MCP endpoint
+- Hosted Guiced MCP endpoint
 
 ## Stage Gate Policy
 
