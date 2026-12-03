@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="Stderr" target="SYSTEM_ERR">
+            <PatternLayout pattern='{"timestamp":"%d{ISO8601}","level":"%p","logger":"%c{1}","message":"%enc{%m}{JSON}"}%n'/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="mcp" level="info" additivity="false">
+            <AppenderRef ref="Stderr"/>
+        </Logger>
+        <Root level="info">
+            <AppenderRef ref="Stderr"/>
+        </Root>
+    </Loggers>
+</Configuration>
