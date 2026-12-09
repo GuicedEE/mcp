@@ -20,6 +20,11 @@ final class RuntimeHolder {
         return runtime;
     }
 
+    /** Removes and returns the current runtime, or {@code null} when none was created. */
+    static McpRuntime take() {
+        return RUNTIME.getAndSet(null);
+    }
+
     static void clear() {
         RUNTIME.set(null);
     }

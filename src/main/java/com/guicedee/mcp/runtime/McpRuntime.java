@@ -25,6 +25,7 @@ public final class McpRuntime {
     private final HttpMcpServer httpServer;
     private final StdioMcpServer stdioServer;
     private final AtomicBoolean started;
+    private final AtomicBoolean vertxClosed = new AtomicBoolean(false);
 
     public McpRuntime(McpConfig config) {
         this(config, System.in, System.out, System.err);
@@ -70,17 +71,31 @@ public final class McpRuntime {
     }
 
     public void stop() {
-        if (!started.compareAndSet(true, false)) {
+        boolean wasStarted = started.compareAndSet(true, false);
+        try {
+            if (wasStarted) {
+                if (config.enableStdio()) {
+                    stdioServer.stop();
+                }
+                if (config.enableHttp()) {
+                    httpServer.stop();
+                }
+            }
+        } finally {
+            // The Vert.x instance is created by the constructor, so it is released even when start() never ran
+            // (a runtime created by pre-startup whose startup failed) or the transports failed to stop.
+            closeVertx();
+        }
+
+        if (wasStarted) {
+            McpStructuredLogger.logShutdown(config.transportMode().name().toLowerCase());
+        }
+    }
+
+    private void closeVertx() {
+        if (!vertxClosed.compareAndSet(false, true)) {
             return;
         }
-
-        if (config.enableStdio()) {
-            stdioServer.stop();
-        }
-        if (config.enableHttp()) {
-            httpServer.stop();
-        }
-
         try {
             vertx.close()
                     .toCompletionStage()
@@ -89,8 +104,6 @@ public final class McpRuntime {
         } catch (Exception ex) {
             throw new IllegalStateException("Failed to close Vert.x runtime", ex);
         }
-
-        McpStructuredLogger.logShutdown(config.transportMode().name().toLowerCase());
     }
 
     public int httpPort() {
