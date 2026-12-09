@@ -13,7 +13,20 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
         <guicedee.version>2.6.0</guicedee.version>
+        <guicedee.groupId>com.guicedee</guicedee.groupId>
+        <guicedee.bom.version>2.6.0</guicedee.bom.version>
     </properties>
+
+    <profiles>
+        <profile>
+            <!-- build against the 2.7.0 reactor coordinates (injector that re-initializes after destroy) -->
+            <id>core-2.7</id>
+            <properties>
+                <guicedee.groupId>guiced.net</guicedee.groupId>
+                <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+            </properties>
+        </profile>
+    </profiles>
 
     <repositories>
         <repository>
@@ -33,7 +46,7 @@
             <dependency>
                 <groupId>com.guicedee</groupId>
                 <artifactId>guicedee-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guicedee.bom.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -42,17 +55,17 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>${guicedee.groupId}</groupId>
             <artifactId>client</artifactId>
             <version>${guicedee.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>${guicedee.groupId}</groupId>
             <artifactId>vertx</artifactId>
             <version>${guicedee.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>${guicedee.groupId}</groupId>
             <artifactId>web</artifactId>
             <version>${guicedee.version}</version>
         </dependency>
@@ -84,6 +97,13 @@
         </dependency>
 
         <dependency>
+            <!-- the injector implementation, resolved at runtime by the host application -->
+            <groupId>${guicedee.groupId}</groupId>
+            <artifactId>inject</artifactId>
+            <version>${guicedee.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
             <scope>test</scope>
@@ -111,9 +131,17 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
+                <version>3.5.5</version>
                 <configuration>
                     <useModulePath>true</useModulePath>
+                    <systemPropertyVariables>
+                        <guicedee.groupId>${guicedee.groupId}</guicedee.groupId>
+                    </systemPropertyVariables>
+                    <environmentVariables>
+                        <!-- McpConfig reads the process environment; bind the injector-created runtime to an ephemeral loopback port -->
+                        <MCP_HTTP_HOST>127.0.0.1</MCP_HTTP_HOST>
+                        <MCP_HTTP_PORT>0</MCP_HTTP_PORT>
+                    </environmentVariables>
                 </configuration>
             </plugin>
         </plugins>
