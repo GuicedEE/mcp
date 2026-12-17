@@ -22,8 +22,8 @@
             <!-- build against the 2.7.0 reactor coordinates (injector that re-initializes after destroy) -->
             <id>core-2.7</id>
             <properties>
-                <guicedee.groupId>guiced.net</guicedee.groupId>
-                <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+                <guicedee.groupId>com.guicedee</guicedee.groupId>
+                <guicedee.version>2.7.0</guicedee.version>
             </properties>
         </profile>
     </profiles>
