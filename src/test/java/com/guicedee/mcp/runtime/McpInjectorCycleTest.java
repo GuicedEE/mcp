@@ -61,11 +61,11 @@ class McpInjectorCycleTest {
 
     @Test
     void injectorGenerationsDoNotShareRuntimeSessionsOrListeners() throws Exception {
-        // The 2.6.0 release injector stays stopped after destroy(); only the 2.7 line starts a new generation.
-        // Run with -Pcore-2.7 to build against the 2.7.0 coordinates.
+        // The 2.6.0 release injector stays stopped after destroy(); the snapshot starts a new generation.
+        // Run with -Pcore-2.8 to build against the 2.8.0-SNAPSHOT coordinates.
         assumeTrue(
                 "com.guicedee".equals(System.getProperty("guicedee.groupId")),
-                "needs the 2.7 injector, which re-initializes after destroy (mvn -Pcore-2.7 test)");
+                "needs the snapshot injector, which re-initializes after destroy (mvn -Pcore-2.8 test)");
         assertEquals("0", System.getenv("MCP_HTTP_PORT"), "surefire must pin the MCP listener to an ephemeral port");
         Map<String, String> previous = new HashMap<>();
         for (String key : new String[] {"HTTP_HOST", "HTTP_PORT", "HTTP_ENABLED", "HTTPS_ENABLED"})

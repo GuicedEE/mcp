@@ -12,9 +12,10 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
-        <guicedee.version>2.6.0</guicedee.version>
+        <guicedee.version>2.8.0-SNAPSHOT</guicedee.version>
         <guicedee.groupId>com.guicedee</guicedee.groupId>
-        <guicedee.bom.version>2.6.0</guicedee.bom.version>
+        <guicedee.bom.artifactId>bom</guicedee.bom.artifactId>
+        <guicedee.bom.version>${guicedee.version}</guicedee.bom.version>
     </properties>
 
     <profiles>
@@ -24,6 +25,15 @@
             <properties>
                 <guicedee.groupId>com.guicedee</guicedee.groupId>
                 <guicedee.version>2.7.0</guicedee.version>
+            </properties>
+        </profile>
+        <profile>
+            <!-- build against the 2.8.0-SNAPSHOT reactor coordinates (injector that re-initializes after destroy) -->
+            <id>core-2.8</id>
+            <properties>
+                <guicedee.groupId>com.guicedee</guicedee.groupId>
+                <guicedee.version>2.8.0-SNAPSHOT</guicedee.version>
+                <guicedee.bom.artifactId>bom</guicedee.bom.artifactId>
             </properties>
         </profile>
     </profiles>
@@ -45,7 +55,7 @@
         <dependencies>
             <dependency>
                 <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <artifactId>${guicedee.bom.artifactId}</artifactId>
                 <version>${guicedee.bom.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
