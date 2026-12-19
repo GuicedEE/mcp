@@ -78,3 +78,7 @@ Reference: `docs/test-strategy.md`.
 - Rules: `RULES.md`
 - Implementation: `IMPLEMENTATION.md`
 - Prompt seed: `docs/PROMPT_REFERENCE.md`
+
+## Application configuration
+
+MCP keys resolve from JVM properties, OS environment, .env.local, .env and application defaults in order. Annotation strings accept bare keys and placeholders. See [runtime implementation](IMPLEMENTATION.md#application-configuration).

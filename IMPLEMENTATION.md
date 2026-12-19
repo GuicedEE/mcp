@@ -53,3 +53,7 @@ This document describes the current project implementation layout and traceabili
 - Prompt reference: `docs/PROMPT_REFERENCE.md`
 - Implementation plan: `docs/IMPLEMENTATION_PLAN.md`
 - Test strategy: `docs/test-strategy.md`
+
+## Application configuration
+
+McpConfig.fromCurrentEnvironment resolves keys through the shared client Environment. The map overload remains isolated. See [rules](RULES.md#environment-and-ci).

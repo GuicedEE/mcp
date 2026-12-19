@@ -47,3 +47,7 @@ This pact defines how the GuicedEE MCP server is designed and delivered in this 
 - `IMPLEMENTATION.md`
 - `architecture/README.md`
 - `docs/PROMPT_REFERENCE.md`
+
+## Application configuration
+
+Application defaults preserve external MCP configuration precedence. See [terminology](GLOSSARY.md#application-configuration).

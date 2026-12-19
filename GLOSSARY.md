@@ -39,3 +39,7 @@ This glossary is the host index for project terminology.
 - Guides: `GUIDES.md`
 - Implementation: `IMPLEMENTATION.md`
 - Prompt reference: `docs/PROMPT_REFERENCE.md`
+
+## Application configuration
+
+McpDefaults is the application annotation for MCP configuration fallbacks. See the [guide](GUIDES.md#application-configuration).

@@ -63,3 +63,7 @@ A generic MCP config is provided at `.mcp.json` and includes:
 - Docs-first stage gating is enabled.
 - This project run defaults to optional stage approvals.
 - Junie sessions auto-approve stage gates.
+
+## Application configuration
+
+Declare `@McpDefaults(httpPort = "APP_PORT")` on the application class or package before `GuiceApplication.run(Main.class)`. Use an external secret for `MCP_CURSOR_SECRET`. See [configuration](GUIDES.md#application-configuration).

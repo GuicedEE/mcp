@@ -148,7 +148,7 @@
                         <guicedee.groupId>${guicedee.groupId}</guicedee.groupId>
                     </systemPropertyVariables>
                     <environmentVariables>
-                        <!-- McpConfig reads the process environment; bind the injector-created runtime to an ephemeral loopback port -->
+                        <!-- Bind the injector-created runtime to an ephemeral loopback port -->
                         <MCP_HTTP_HOST>127.0.0.1</MCP_HTTP_HOST>
                         <MCP_HTTP_PORT>0</MCP_HTTP_PORT>
                     </environmentVariables>
