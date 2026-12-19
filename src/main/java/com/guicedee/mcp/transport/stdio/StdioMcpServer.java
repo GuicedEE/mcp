@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.mcp.transport.stdio;
 
 import tools.jackson.databind.JsonNode;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.mcp.logging;
 
 import org.apache.logging.log4j.LogManager;
