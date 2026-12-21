@@ -63,7 +63,7 @@ class McpInjectorCycleTest {
     @Test
     void injectorGenerationsDoNotShareRuntimeSessionsOrListeners() throws Exception {
         // The 2.6.0 release injector stays stopped after destroy(); the snapshot starts a new generation.
-        // Run with -Pcore-2.8 to build against the 2.8.0-SNAPSHOT coordinates.
+        // Run with -Pcore-2.8 to build against the 2.8.0 coordinates.
         assumeTrue(
                 "com.guicedee".equals(System.getProperty("guicedee.groupId")),
                 "needs the snapshot injector, which re-initializes after destroy (mvn -Pcore-2.8 test)");

@@ -20,7 +20,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
-        <guicedee.version>2.8.0-SNAPSHOT</guicedee.version>
+        <guicedee.version>2.8.0</guicedee.version>
         <guicedee.groupId>com.guicedee</guicedee.groupId>
         <guicedee.bom.artifactId>bom</guicedee.bom.artifactId>
         <guicedee.bom.version>${guicedee.version}</guicedee.bom.version>
@@ -36,11 +36,11 @@
             </properties>
         </profile>
         <profile>
-            <!-- build against the 2.8.0-SNAPSHOT reactor coordinates (injector that re-initializes after destroy) -->
+            <!-- build against the 2.8.0 reactor coordinates (injector that re-initializes after destroy) -->
             <id>core-2.8</id>
             <properties>
                 <guicedee.groupId>com.guicedee</guicedee.groupId>
-                <guicedee.version>2.8.0-SNAPSHOT</guicedee.version>
+                <guicedee.version>2.8.0</guicedee.version>
                 <guicedee.bom.artifactId>bom</guicedee.bom.artifactId>
             </properties>
         </profile>
